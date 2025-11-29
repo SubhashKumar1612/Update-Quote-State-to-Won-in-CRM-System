@@ -24,27 +24,23 @@ namespace CustomAsWon
 
             tracing.Trace("Current State: " + state);
 
-            // -------------------------------------------
-            // 1. If Quote is Draft → Activate it first
-            // -------------------------------------------
-            if (state == 0)  // 0 = Draft State
+           
+            if (state == 0)  
             {
                 tracing.Trace("Quote is in Draft. Activating...");
 
                 var activate = new SetStateRequest
                 {
                     EntityMoniker = new EntityReference("quote", quoteId),
-                    State = new OptionSetValue(1),      // Active
-                    Status = new OptionSetValue(2)      // In Progress
+                    State = new OptionSetValue(1),      
+                    Status = new OptionSetValue(2)      
                 };
 
                 service.Execute(activate);
                 tracing.Trace("Quote Activated Successfully.");
             }
 
-            // -------------------------------------------
-            // 2. Now WIN the Quote
-            // -------------------------------------------
+            
             tracing.Trace("Winning the Quote...");
 
             
@@ -55,11 +51,15 @@ namespace CustomAsWon
                 SetStateRequest setState = new SetStateRequest
                 {
                     EntityMoniker = new EntityReference("quote", quoteId),
-                    State = new OptionSetValue(2),   // 2 = Won (in your CRM)
-                    Status = new OptionSetValue(4)   // 4 = Won (in your CRM)
+                    State = new OptionSetValue(2),   
+                    Status = new OptionSetValue(4)  
                 };
 
                 service.Execute(setState);
+                context.OutputParameters["QuoteUpdated"] = true;
+                //context.OutputParameters["IsSuccess"] = true;
+                //context.OutputParameters["Message"] = "Quote updated successfully";
+
 
                 tracing.Trace("Quote WON Successfully (SetStateRequest).");
             }
